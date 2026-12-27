@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Day-1 To-do-Task</title>
+</head>
+<body>
+
+<h1>To-Do-Task</h1>
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button id="btn">Add</button>
+<ul id="taskList"></ul>
+
+<script>
+const btn = document.getElementById('btn');
+const taskInput = document.getElementById('taskInput');
+const taskList = document.getElementById('taskList');
+
+// Add task
+btn.addEventListener('click', function() {
+    const task = taskInput.value;
+    if (task.trim() !== '') {
+        const li = document.createElement('li');
+
+        // Task text
+        const span = document.createElement('span');
+        span.textContent = task;
+        li.appendChild(span);
+
+        // Edit button
+        const edit = document.createElement('button');
+        edit.textContent = 'Edit';
+        edit.addEventListener('click', function() {
+            const newText = prompt('Task update karein:', span.textContent);
+            if (newText !== null && newText.trim() !== '') {
+                span.textContent = newText;
+            }
+        });
+        li.appendChild(edit);
+
+        // Delete button
+        const dlt = document.createElement('button');
+        dlt.textContent = 'X';
+        dlt.addEventListener('click', function() {
+            li.remove();
+        });
+        li.appendChild(dlt);
+
+        taskList.appendChild(li);
+        taskInput.value = '';
+    }
+});
+</script>
+</body>
+</html>
