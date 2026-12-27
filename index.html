@@ -17,24 +17,24 @@ const btn = document.getElementById('btn');
 const taskInput = document.getElementById('taskInput');
 const taskList = document.getElementById('taskList');
 
-// Add task
-btn.addEventListener('click', function() {
-    const task = taskInput.value;
-    if (task.trim() !== '') {
-        const li = document.createElement('li');
+const tasks = [];
 
-        // Task text
-        const span = document.createElement('span');
-        span.textContent = task;
-        li.appendChild(span);
+// Show  task
+function showTasks() {
+    taskList.innerHTML = '';
+
+    tasks.forEach(function(task, index) {
+        const li = document.createElement('li');
+        li.textContent = task;
 
         // Edit button
         const edit = document.createElement('button');
         edit.textContent = 'Edit';
         edit.addEventListener('click', function() {
-            const newText = prompt('Task update karein:', span.textContent);
+            const newText = prompt('Task update karein:', task);
             if (newText !== null && newText.trim() !== '') {
-                span.textContent = newText;
+                tasks[index] = newText;
+                showTasks();
             }
         });
         li.appendChild(edit);
@@ -43,12 +43,22 @@ btn.addEventListener('click', function() {
         const dlt = document.createElement('button');
         dlt.textContent = 'X';
         dlt.addEventListener('click', function() {
-            li.remove();
+            tasks.splice(index, 1);
+            showTasks();
         });
         li.appendChild(dlt);
 
         taskList.appendChild(li);
+    });
+}
+
+// Add task
+btn.addEventListener('click', function() {
+    const task = taskInput.value;
+    if (task.trim() !== '') {
+        tasks.push(task);
         taskInput.value = '';
+        showTasks();
     }
 });
 </script>
